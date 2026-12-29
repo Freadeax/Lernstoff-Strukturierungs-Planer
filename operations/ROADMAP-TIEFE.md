@@ -150,25 +150,26 @@ Gemeinsame Regeln für alle Punkte: kurzer Zweig von `origin/main`, `npm run che
 ## TEST-01 Safari-Prüflauf und VoiceOver-Abnahme auf Philipps Geräten
 **Prio P1, Risiko niedrig.** Nutzen: Die App ist dort geprüft, wo sie wirklich benutzt wird: Safari auf iPhone und iPad.
 
-**Ausgangslage:** In der Cloud gibt es kein WebKit; `npm run check` zeigt den Safari-Teil als übersprungen („Grün, aber nicht vollständig“) [geprüft laut Nach-Audit vom 21.11.]. Die VoiceOver-Abnahme am echten iPhone (Audit A-08) steht seit 11.11. aus [geprüft laut Notiz]. Lange Läufe sind für Philipps Rechner per Remote Control vorgesehen [geprüft laut Notiz `lange-laeufe`]. Mindeststand der App: iOS 16.4 [geprüft laut Notiz `browser-kompatibilitaet`].
+**Ausgangslage:** In der Cloud gibt es kein WebKit; `npm run check` zeigt den Safari-Teil als übersprungen („Grün, aber nicht vollständig“) [geprüft laut Nach-Audit vom 21.11.]. Die VoiceOver-Abnahme am echten iPhone (Audit A-08) steht seit 11.11. aus [geprüft laut Notiz]. Lange Läufe sind für Philipps Rechner per Remote Control vorgesehen [geprüft laut Notiz `lange-laeufe`]. Mindeststand der App: iOS 16.4 [geprüft laut Notiz `browser-kompatibilitaet`]. Der volle Check vom 29.12. in der Cloud war bis auf zwei Browserprüfungen grün: `check-barrierefreiheit` meldete einmal zu kleine Tippfläche bei „Raumübersicht“ im Kurzfall (beim Wiederholen grün), `check-arbeitsplatz` meldete zweimal zu wenig Kontrast am Knopf „1×“ der Uhr im Fall `p19-paed-rausch-jugendliche` (einmal bei 1180, einmal bei 390 px) [geprüft]. Vermutlich misst axe während eines Farbübergangs [vermutet].
 
-1. **WebKit-Lauf auf dem Rechner.** In einer Remote-Control-Sitzung `npx playwright install webkit`, dann `npm run check`. Abnahme: Übersicht zeigt WebKit ohne „übersprungen“; Ergebnis je Prüfung mit Laufzeit.
-2. **Befunde aus WebKit beheben.** Abnahme: je Befund ein PR mit Prüfung, die ihn künftig fängt; erneuter WebKit-Lauf grün.
-3. **VoiceOver am iPhone.** Philipp geht eine kurze Liste durch (Heute, Lernplan, eine Übung, Praxissimulator-Fall starten, Sicherung). Abnahme: je Seite „bedienbar ja/nein“ und eine Notiz bei Nein.
-4. **Echte Geräte kurz durchklicken.** iPad hoch und quer, iPhone mit großer Schrift, als App vom Home-Bildschirm. Abnahme: Liste mit Gerät, iOS-Version und Befund.
+1. **Wackelnde Browserprüfungen festigen.** Ursache für die beiden Befunde finden (Übergang, Zeitpunkt der Messung oder echter Kontrastfehler) und an der Ursache beheben, ohne die Prüfung abzuschwächen. Abnahme: drei volle Läufe hintereinander ohne diese Befunde.
+2. **WebKit-Lauf auf dem Rechner.** In einer Remote-Control-Sitzung `npx playwright install webkit`, dann `npm run check`. Abnahme: Übersicht zeigt WebKit ohne „übersprungen“; Ergebnis je Prüfung mit Laufzeit.
+3. **Befunde aus WebKit beheben.** Abnahme: je Befund ein PR mit Prüfung, die ihn künftig fängt; erneuter WebKit-Lauf grün.
+4. **VoiceOver am iPhone.** Philipp geht eine kurze Liste durch (Heute, Lernplan, eine Übung, Praxissimulator-Fall starten, Sicherung). Abnahme: je Seite „bedienbar ja/nein“ und eine Notiz bei Nein.
+5. **Echte Geräte kurz durchklicken.** iPad hoch und quer, iPhone mit großer Schrift, als App vom Home-Bildschirm. Abnahme: Liste mit Gerät, iOS-Version und Befund.
 
 **Ums Eck:**
-- Voraussetzungen: Philipps Rechner ist erreichbar und hat Node 22; für Schritt 3 etwa 30 Minuten Zeit von Philipp.
+- Voraussetzungen: Philipps Rechner ist erreichbar und hat Node 22; für Schritt 4 etwa 30 Minuten Zeit von Philipp.
 - Folgen: Gefundene Fehler können Seiten betreffen, die in FREI-01 gerade geprüft werden; reine Darstellungsänderungen ändern den Fingerabdruck nicht [vermutet]. NUTZ-01 wartet auf TEST-01, damit Einsteiger keine bekannten Safari-Fehler sehen.
 - Randfälle: Rechner ist Windows (WebKit unter Playwright läuft dort, aber anders als echtes Safari); alter iOS-Stand auf einem Gerät; App im Home-Bildschirm mit altem Service Worker.
-- Scheitern: Playwright-WebKit lässt sich nicht installieren: Schritt 4 am echten Gerät ersetzt ihn teilweise; das wird so vermerkt.
-- Gegenprobe: Hat Philipp seit dem 21.11. keine Safari-Probleme bemerkt, bleibt der Lauf trotzdem nötig, weil die Note „1–“ nur daran hängt; Schritt 4 kann dann kürzer ausfallen.
+- Scheitern: Playwright-WebKit lässt sich nicht installieren: Schritt 5 am echten Gerät ersetzt ihn teilweise; das wird so vermerkt.
+- Gegenprobe: Hat Philipp seit dem 21.11. keine Safari-Probleme bemerkt, bleibt der Lauf trotzdem nötig, weil die Note „1–“ nur daran hängt; Schritt 5 kann dann kürzer ausfallen.
 - Betroffene: Philipp (Rechner, Geräte, Zeit).
 - Danach: WebKit-Lauf vor größeren Oberflächen-Änderungen wiederholen.
 
-**Risiken:** Remote-Sitzung ändert Dateien auf Philipps Rechner. Gegenmittel: Lauf in einem frischen Klon, nicht in seiner Arbeitskopie auf F:.
+**Risiken:** Remote-Sitzung ändert Dateien auf Philipps Rechner. Gegenmittel: Lauf in einem frischen Klon, nicht in seiner Arbeitskopie auf F:. Wackelnde Prüfungen gewöhnen daran, Rot zu übergehen. Gegenmittel: Schritt 1 zuerst.
 **Nicht enthalten:** Firefox-Lauf (nachrangig); neue Barrierefreiheits-Funktionen.
-**Fertig, wenn** ein WebKit-Lauf grün ist und die VoiceOver-Liste ohne offenes „Nein“ vorliegt.
+**Fertig, wenn** drei volle Läufe ohne Wackler und ein WebKit-Lauf grün sind und die VoiceOver-Liste ohne offenes „Nein“ vorliegt.
 
 ## GIT-01 Liegen gebliebene Arbeitszweige aufräumen
 **Prio P2, Risiko niedrig.** Nutzen: Auf GitHub ist wieder auf einen Blick klar, dass `main` der einzige Stand ist, wie es die Projektregel verlangt.

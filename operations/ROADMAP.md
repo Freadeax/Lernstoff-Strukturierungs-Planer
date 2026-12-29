@@ -9,7 +9,7 @@ und am Code nachgesehen. Erledigte Pläne stehen nicht mehr hier, sondern in der
 | QUEL-01 | P1 | Restliche Quellen klären und Rechtsstand zum 1.1.2027 abgleichen | keine | geplant |
 | FREI-01 | P1 | Die 91 prüfpflichtigen Inhalte fachlich freigeben, gefährlichste zuerst | QUEL-01 (nur Demenz- und Kinderinhalte) | geplant |
 | ZUS-01 | P1 | Zusammenfasser und Import einmal Ende-zu-Ende mit echter KI und echtem Unterrichtsmaterial prüfen | keine | geplant |
-| TEST-01 | P1 | Safari-Prüflauf und VoiceOver-Abnahme auf Philipps Geräten | keine | geplant |
+| TEST-01 | P1 | Wackelnde Browserprüfungen festigen, Safari-Prüflauf und VoiceOver-Abnahme auf Philipps Geräten | keine | geplant |
 | GIT-01 | P2 | Liegen gebliebene Arbeitszweige auf GitHub aufräumen | keine | geplant |
 | MAT-01 | P2 | Bilder der Runde 3 liefern lassen und die Bestellliste wieder vollständig machen | keine | geplant |
 | PRAX-01 | P2 | Praxissimulator: Drittel-Unterschiede (Karte 14) und Bildmängel abschließen | MAT-01 | geplant |
